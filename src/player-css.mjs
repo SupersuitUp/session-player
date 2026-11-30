@@ -189,7 +189,7 @@ export const PLAYER_CSS = `
 @keyframes ss-blink{0%,100%{opacity:.3}50%{opacity:1}}
 @keyframes ss-pulse{0%,100%{box-shadow:0 0 0 0 rgba(161,42,94,.5)}50%{box-shadow:0 0 0 10px rgba(161,42,94,0)}}
 /* Device framing (device.mjs). The bar sits outside the device: what is simulated, and the switch. */
-.ss-devicebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 8px;min-height:26px;font-size:12px;color:#7a6d5a}
+.ss-devicebar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 8px;margin:0 2px 8px;min-height:26px;font-size:12px;color:#7a6d5a}
 .ss-simlabel{letter-spacing:.02em}
 .ss-simpill{background:var(--ss-ink);color:var(--ss-cream);border-radius:999px;padding:3px 10px;font-weight:600;white-space:nowrap}
 .ss-devswitch{display:inline-flex;border:1px solid #e3cf9f;border-radius:999px;padding:2px;background:#fffaf0}
@@ -649,7 +649,7 @@ export const CLAUDE_CSS = CC(`
 @container ss-sim (min-width:760px){.ss-sim .ss-in-window .ss-panel{background:#1a1a19;border-color:#2e2e2d;color:#f0efec}}
 @container ss-sim (max-width:559px){.ss-sim .ss-mac .ss-mac-screen{background:none}}
 /* Outside the device: the player's own controls and its count of the work, on the host's page. */
-.ss-sim .ss-barright{display:flex;align-items:center;gap:10px}
+.ss-sim .ss-barright{display:flex;align-items:center;gap:10px;margin-left:auto}
 .ss-sim .ss-devicebar .ss-auto{font-size:12px;color:#7a6d5a}
 .ss-sim .ss-counter.ss-out{background:none;color:#7a6d5a;padding:0 2px;margin:-2px 0 10px;font-size:12px;flex-wrap:wrap}
 .ss-sim .ss-counter.ss-out b{color:inherit;font-weight:700}

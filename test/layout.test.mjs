@@ -55,3 +55,30 @@ test('forced MacBook on a phone at 390 px: the window header clock does not cove
   assert.ok(b.title, 'the header title is on screen');
   for (const clock of b.clocks) assert.ok(!overlap(clock, b.title), `clock ${JSON.stringify(clock)} overlaps ${JSON.stringify(b.title)}`);
 });
+
+// #3, seen 2026-10-28: with the MacBook frame forced at 390 px, the 'Simulating a MacBook' pill widened the bar
+// above the device so the Auto / iPhone / MacBook switch ran past the right edge and 'MacBook' was cut off.
+test('forced MacBook on a phone at 390 px: the device switch and every option in it are inside the viewport', { skip }, async () => {
+  const html = renderToStaticMarkup(h(SimulatorPlayer, { scenario: boardScenario(), start: 'auto', viewer: 'phone', device: 'macbook' }));
+  const browser = await playwright.chromium.launch();
+  try {
+    const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+    await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width"></head><body style="margin:0;background:#111">${html}</body></html>`);
+    const got = await page.evaluate(() => {
+      const r = (el) => { const b = el.getBoundingClientRect(); return { left: b.left, right: b.right, text: el.textContent }; };
+      return {
+        pill: document.querySelector('.ss-simpill') ? r(document.querySelector('.ss-simpill')) : null,
+        sw: document.querySelector('.ss-devswitch') ? r(document.querySelector('.ss-devswitch')) : null,
+        opts: [...document.querySelectorAll('.ss-devopt')].map(r),
+        scroll: document.documentElement.scrollWidth,
+      };
+    });
+    assert.ok(got.pill, 'the forced MacBook frame shows its pill');
+    assert.match(got.pill.text, /MacBook/);
+    assert.ok(got.sw, 'the device switch is drawn');
+    assert.ok(got.sw.left >= 0 && got.sw.right <= 390, `the switch ${JSON.stringify(got.sw)} runs past the 390 px viewport`);
+    assert.deepEqual(got.opts.map((o) => o.text), ['Auto', 'iPhone', 'MacBook']);
+    for (const o of got.opts) assert.ok(o.right <= 390, `${o.text} ends at ${o.right}, past the viewport`);
+    assert.ok(got.scroll <= 390, `the page scrolls sideways to ${got.scroll} px`);
+  } finally { await browser.close(); }
+});
