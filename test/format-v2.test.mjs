@@ -57,3 +57,26 @@ test('one clock: a step never moves its turn', () => {
   assert.deepEqual(validate(s), []);
   assert.equal(s.turns[0].at, scenario().turns[0].at);
 });
+
+test('the upgraded clock keeps the start as written and the record\'s own zone', () => {
+  for (const startedAt of ['2026-10-12T14:03:00', '2026-10-12T14:03:00-04:00', '2026-10-12T18:03:00Z']) {
+    const s1 = { ...scenario(), source: { kind: 'session', date: '2026-10-12', startedAt } };
+    assert.equal(upgrade(s1).clock.start, startedAt);
+  }
+  const z = upgrade({ ...scenario(), source: { kind: 'session', startedAt: '2026-10-12T14:03:00', timezone: 'America/Chicago' } });
+  assert.equal(z.clock.timezone, 'America/Chicago');
+  assert.equal(upgrade(scenario()).clock.start, '2026-10-28T09:00:00', 'no startedAt: nine in the morning on the date, as a wall time');
+});
+
+test('the engine story keeps its title card beside the plain title', () => {
+  const s = upgrade(LARK);
+  assert.deepEqual(s.titleCard, LARK.title);
+  assert.equal(s.title, LARK.title.line1);
+});
+
+test('a supertools screen needs its data', () => {
+  const base = v2();
+  const e = { at: 1, device: base.devices[0].id, kind: 'screen', app: 'supertools', view: 'home', source: 'real', ref: 'x' };
+  assert.match(validate({ ...base, events: [e] }).join(), /data needs a title and text/);
+  assert.deepEqual(validate({ ...base, events: [{ ...e, data: { title: 'T', text: 'x' } }] }), []);
+});

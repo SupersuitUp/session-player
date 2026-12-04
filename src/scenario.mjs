@@ -151,7 +151,7 @@ function validateV2(s) {
         if (!isObj(e.image) || !isStr(e.image.id) || !isStr(e.image.src)) p.push(`${w}: ${e.app} needs an image`);
       } else if (e.app === 'supertools') {
         if (!SUPERTOOLS_VIEWS.includes(e.view)) p.push(`${w}: view must be one of ${SUPERTOOLS_VIEWS.join(', ')}`);
-        if (e.data != null && !(isObj(e.data) && isStr(e.data.title) && isStr(e.data.text))) p.push(`${w}: data needs a title and text`);
+        if (!(isObj(e.data) && isStr(e.data.title) && isStr(e.data.text))) p.push(`${w}: data needs a title and text`);
       }
       if (devices.has(e.device) && !isPhone(devices.get(e.device)) && onPhone(e.at) && !isStr(e.why)) p.push(`${w}: a screen on a computer while the person is on the phone needs a why`);
     }
