@@ -42,6 +42,9 @@ test('the screen rules', () => {
   assert.match(add({ at: 1, device: 'mac', kind: 'screen', app: 'claude-code', source: 'real', ref: 'x' }).join(), /needs a why/);
   assert.deepEqual(add({ at: 1, device: 'mac', kind: 'screen', app: 'claude-code', why: 'WhatsApp shows its code only on the Mac', source: 'real', ref: 'x' }), []);
   assert.match(add({ at: 1, device: phone, kind: 'screen', app: 'page', image: { id: 'p', src: 'assets/p.webp' }, html: '<p>', source: 'real', ref: 'x' }).join(), /no html/);
+  // Another Mac app Pluma drives (engine 0.18.0): a window titled with the app's name.
+  assert.match(add({ at: 1, device: 'mac', kind: 'screen', app: 'app', why: 'Pluma drives Finder', source: 'real', ref: 'x' }).join(), /app needs a name/);
+  assert.deepEqual(add({ at: 1, device: 'mac', kind: 'screen', app: 'app', name: 'Finder', by: 'pluma', why: 'Pluma drives Finder', acts: [{ at: 0, kind: 'click', x: 10, y: 10 }], source: 'real', ref: 'x' }), []);
 });
 
 test('the rules both old checkers held', () => {
