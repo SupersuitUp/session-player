@@ -1,0 +1,1139 @@
+{
+  "version": 2,
+  "title": {
+    "kicker": "DEMO · MADE-UP FIRM",
+    "line1": "One afternoon at Larkfield Capital,",
+    "line2": "on one clock.",
+    "sub": "A made-up firm. The times, steps and counts are a real run's; the walk, the desk, his other work and the next days are staged."
+  },
+  "seat": {
+    "who": "Elias",
+    "role": "Partner"
+  },
+  "clock": {
+    "start": "2026-11-21T15:08:48-05:00",
+    "timezone": "America/New_York",
+    "chapters": [
+      {
+        "title": "Scope",
+        "at": 0
+      },
+      {
+        "title": "Research",
+        "at": 312000
+      },
+      {
+        "title": "Check",
+        "at": 1092000
+      },
+      {
+        "title": "Sign-off",
+        "at": 1692000
+      },
+      {
+        "title": "Interviews",
+        "at": 2022000
+      },
+      {
+        "title": "Next morning",
+        "at": 61872000
+      },
+      {
+        "title": "Monday",
+        "at": 146952000
+      }
+    ],
+    "speed": 60
+  },
+  "devices": [
+    {
+      "id": "computer",
+      "kind": "macbook"
+    },
+    {
+      "id": "phone",
+      "kind": "iphone"
+    }
+  ],
+  "person": [
+    {
+      "at": 0,
+      "until": 292000,
+      "pose": "walking",
+      "device": "phone",
+      "saying": "Looks right. Sign it off as is.",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 292000,
+      "until": 1092000,
+      "pose": "walking",
+      "device": "phone",
+      "source": "staged"
+    },
+    {
+      "at": 1092000,
+      "until": 1692000,
+      "pose": "desk",
+      "device": "computer",
+      "source": "staged"
+    },
+    {
+      "at": 1692000,
+      "until": 1790000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 1790000,
+      "until": 1840000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false,
+      "saying": "Narrow it to service-desk seats; that's where the exposure is."
+    },
+    {
+      "at": 1840000,
+      "until": 1882000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 1882000,
+      "until": 1930000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false,
+      "saying": "Say new contracts. Older ones are still pure seats."
+    },
+    {
+      "at": 1930000,
+      "until": 2000000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 2000000,
+      "until": 2022000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false,
+      "saying": "Approve."
+    },
+    {
+      "at": 2022000,
+      "until": 2772000,
+      "pose": "desk",
+      "device": "computer",
+      "source": "staged"
+    },
+    {
+      "at": 28272000,
+      "until": 57072000,
+      "pose": "asleep",
+      "note": "Asleep; the work he queued before bed runs on the computer",
+      "source": "staged"
+    },
+    {
+      "at": 61872000,
+      "until": 62090000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 62090000,
+      "until": 62140000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false,
+      "saying": "Ask about service-desk seats first."
+    },
+    {
+      "at": 62140000,
+      "until": 63072000,
+      "pose": "desk",
+      "device": "phone",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 114672000,
+      "until": 143472000,
+      "pose": "asleep",
+      "note": "Asleep; the work he queued before bed runs on the computer",
+      "source": "staged"
+    },
+    {
+      "at": 146472000,
+      "until": 147972000,
+      "pose": "walking",
+      "note": "Monday morning on his way in: the radar note arrives on his phone",
+      "source": "staged"
+    }
+  ],
+  "continent": {
+    "continents": [
+      {
+        "id": "team",
+        "name": "Investment team",
+        "holds": "research, deal notes and the people the team talks to",
+        "kind": "team"
+      },
+      {
+        "id": "partners",
+        "name": "Partners",
+        "holds": "scopes, verdicts and sign-offs by the four partners",
+        "kind": "leaders"
+      },
+      {
+        "id": "foundation",
+        "name": "Foundation",
+        "holds": "how the firm invests and the book it covers",
+        "kind": "foundation"
+      },
+      {
+        "id": "home",
+        "name": "Elias's home",
+        "holds": "Elias's own voice and notes, private to him",
+        "kind": "home"
+      }
+    ],
+    "files": [
+      {
+        "path": "investigation-seat-pricing/00-exposure-check-edgar.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Exposure check: the per-seat vendors in Larkfield's public 13F filings",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/01-scope-and-claims-v0.md",
+        "continent": "partners",
+        "kind": "mustard",
+        "title": "Investigation: do agents break seat-based pricing for enterprise software? Scope and claim ledger v0",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/02-consensus-map.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Consensus map: what everyone already believes",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/03-money-flow.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Follow the money: where a seat dollar and an agent dollar go",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/04a-hunt-seats-c1-c5.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Hunt A: seats and retention (C1, C5)",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/04b-hunt-pricing-c2-c6.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Hunt B: pricing models (C2, C6)",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/04c-hunt-revenue-budgets-c3-c4.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Hunt C: agent revenue and buyer budgets (C3, C4)",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/05-break-the-frame.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Break the frame: other cuts, the insider laugh test, and what is missing",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/06-independent-check.md",
+        "continent": "team",
+        "kind": "teal",
+        "title": "Independent check: every source fetched again by a reviewer on a different model",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/07-claim-ledger-v1.md",
+        "continent": "partners",
+        "kind": "mustard",
+        "title": "Claim ledger v1: what moved, and what survived",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/08-interview-lanes.md",
+        "continent": "team",
+        "kind": "aqua",
+        "title": "Interview lanes: who can prove us wrong",
+        "existedBefore": false
+      },
+      {
+        "path": "investigation-seat-pricing/09-weekly-radar.md",
+        "continent": "team",
+        "kind": "burnt",
+        "title": "Weekly radar: what to watch, and what would move a claim",
+        "existedBefore": false
+      },
+      {
+        "path": "foundation/how-we-invest.md",
+        "continent": "foundation",
+        "kind": "teal",
+        "title": "How Larkfield invests",
+        "existedBefore": true
+      },
+      {
+        "path": "foundation/the-book.md",
+        "continent": "foundation",
+        "kind": "mustard",
+        "title": "The book we cover",
+        "existedBefore": true
+      },
+      {
+        "path": "people/priya-raman.md",
+        "continent": "team",
+        "kind": "aqua",
+        "title": "Priya Raman, former pricing lead",
+        "existedBefore": true
+      },
+      {
+        "path": "people/tom-achebe.md",
+        "continent": "team",
+        "kind": "aqua",
+        "title": "Tom Achebe, IT buyer",
+        "existedBefore": true
+      },
+      {
+        "path": "home/elena/voice.md",
+        "continent": "home",
+        "kind": "mulberry",
+        "title": "How Elias writes",
+        "existedBefore": true
+      }
+    ],
+    "reads": [
+      {
+        "at": 0,
+        "by": "suit",
+        "paths": [
+          "foundation/how-we-invest.md",
+          "foundation/the-book.md"
+        ],
+        "source": "staged"
+      },
+      {
+        "at": 1095288,
+        "by": "Break the frame, insider test",
+        "paths": [
+          "investigation-seat-pricing/01-scope-and-claims-v0.md",
+          "investigation-seat-pricing/02-consensus-map.md",
+          "investigation-seat-pricing/03-money-flow.md",
+          "investigation-seat-pricing/04a-hunt-seats-c1-c5.md",
+          "investigation-seat-pricing/04b-hunt-pricing-c2-c6.md",
+          "investigation-seat-pricing/04c-hunt-revenue-budgets-c3-c4.md"
+        ],
+        "source": "real",
+        "ref": "transcript:850"
+      },
+      {
+        "at": 1104942,
+        "by": "Independent source check",
+        "paths": [
+          "investigation-seat-pricing/02-consensus-map.md",
+          "investigation-seat-pricing/03-money-flow.md",
+          "investigation-seat-pricing/04a-hunt-seats-c1-c5.md",
+          "investigation-seat-pricing/04b-hunt-pricing-c2-c6.md",
+          "investigation-seat-pricing/04c-hunt-revenue-budgets-c3-c4.md"
+        ],
+        "source": "real",
+        "ref": "transcript:852"
+      },
+      {
+        "at": 61992000,
+        "by": "suit",
+        "paths": [
+          "people/priya-raman.md",
+          "people/tom-achebe.md",
+          "home/elena/voice.md"
+        ],
+        "source": "staged"
+      },
+      {
+        "at": 147072000,
+        "by": "the weekly radar",
+        "paths": [
+          "investigation-seat-pricing/07-claim-ledger-v1.md",
+          "investigation-seat-pricing/09-weekly-radar.md"
+        ],
+        "source": "staged"
+      }
+    ],
+    "writes": [
+      {
+        "at": 317,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/01-scope-and-claims-v0.md"
+        ],
+        "source": "real",
+        "ref": "transcript:397"
+      },
+      {
+        "at": 419192,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/00-exposure-check-edgar.md"
+        ],
+        "source": "real",
+        "ref": "transcript:497"
+      },
+      {
+        "at": 632630,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/02-consensus-map.md"
+        ],
+        "source": "real",
+        "ref": "transcript:606"
+      },
+      {
+        "at": 847919,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/03-money-flow.md"
+        ],
+        "source": "real",
+        "ref": "transcript:715"
+      },
+      {
+        "at": 883962,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/04b-hunt-pricing-c2-c6.md"
+        ],
+        "source": "real",
+        "ref": "transcript:749"
+      },
+      {
+        "at": 975493,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/04a-hunt-seats-c1-c5.md"
+        ],
+        "source": "real",
+        "ref": "transcript:793"
+      },
+      {
+        "at": 1080646,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/04c-hunt-revenue-budgets-c3-c4.md"
+        ],
+        "source": "real",
+        "ref": "transcript:830"
+      },
+      {
+        "at": 1456912,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/05-break-the-frame.md"
+        ],
+        "source": "real",
+        "ref": "transcript:919"
+      },
+      {
+        "at": 1623402,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/06-independent-check.md"
+        ],
+        "source": "real",
+        "ref": "transcript:957"
+      },
+      {
+        "at": 1664889,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/07-claim-ledger-v1.md"
+        ],
+        "source": "real",
+        "ref": "transcript:971"
+      },
+      {
+        "at": 2048666,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/08-interview-lanes.md"
+        ],
+        "source": "real",
+        "ref": "transcript:1034"
+      },
+      {
+        "at": 2057068,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/09-weekly-radar.md"
+        ],
+        "source": "real",
+        "ref": "transcript:1035"
+      },
+      {
+        "at": 2078864,
+        "by": "suit",
+        "paths": [
+          "investigation-seat-pricing/09-weekly-radar.md"
+        ],
+        "source": "real",
+        "ref": "transcript:1054"
+      },
+      {
+        "at": 147132000,
+        "by": "the weekly radar",
+        "paths": [
+          "investigation-seat-pricing/09-weekly-radar.md"
+        ],
+        "source": "staged"
+      }
+    ]
+  },
+  "board": [
+    {
+      "key": "claims-in",
+      "label": "Claims going in",
+      "at": 317,
+      "value": 6,
+      "from": "investigation-seat-pricing/01-scope-and-claims-v0.md",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/01-scope-and-claims-v0.md"
+    },
+    {
+      "key": "sources",
+      "label": "Source claims checked again",
+      "at": 1623402,
+      "value": 83,
+      "from": "investigation-seat-pricing/06-independent-check.md",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/06-independent-check.md"
+    },
+    {
+      "key": "made-up",
+      "label": "Sources made up",
+      "at": 1623402,
+      "value": 0,
+      "from": "investigation-seat-pricing/06-independent-check.md",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/06-independent-check.md"
+    },
+    {
+      "key": "held",
+      "label": "Claims that held",
+      "at": 1664889,
+      "value": 6,
+      "from": "investigation-seat-pricing/07-claim-ledger-v1.md",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/07-claim-ledger-v1.md"
+    },
+    {
+      "key": "findings",
+      "label": "Findings that survived",
+      "at": 1664889,
+      "value": 5,
+      "from": "investigation-seat-pricing/07-claim-ledger-v1.md",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/07-claim-ledger-v1.md"
+    }
+  ],
+  "events": [
+    {
+      "at": 9042,
+      "device": "phone",
+      "kind": "notification",
+      "text": "Supertools: Scope and claims ready. Sign off?",
+      "source": "real",
+      "ref": "transcript:402",
+      "quickReply": "Sign off as is",
+      "showStaged": false
+    },
+    {
+      "at": 290678,
+      "device": "phone",
+      "kind": "tap",
+      "text": "Elias signs off as is",
+      "source": "real",
+      "ref": "transcript:403"
+    },
+    {
+      "at": 317183,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Consensus map research",
+      "source": "real",
+      "ref": "transcript:430"
+    },
+    {
+      "at": 325481,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Money flow research",
+      "source": "real",
+      "ref": "transcript:432"
+    },
+    {
+      "at": 330729,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Check Larkfield holdings on EDGAR",
+      "source": "real",
+      "ref": "transcript:434"
+    },
+    {
+      "at": 651381,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Hunt on seats and retention",
+      "source": "real",
+      "ref": "transcript:637"
+    },
+    {
+      "at": 662184,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Hunt on pricing models",
+      "source": "real",
+      "ref": "transcript:639"
+    },
+    {
+      "at": 673656,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Hunt on revenue and budgets",
+      "source": "real",
+      "ref": "transcript:641"
+    },
+    {
+      "at": 1095288,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Break the frame, insider test",
+      "source": "real",
+      "ref": "transcript:850"
+    },
+    {
+      "at": 1104942,
+      "device": "computer",
+      "kind": "tool",
+      "text": "Independent source check",
+      "source": "real",
+      "ref": "transcript:852"
+    },
+    {
+      "at": 1692909,
+      "device": "phone",
+      "kind": "review",
+      "text": "Claim ledger v1",
+      "source": "staged",
+      "ref": "transcript:1005",
+      "showStaged": false,
+      "review": {
+        "kicker": "Verdict · do agents break seat pricing?",
+        "title": "Claim ledger v1",
+        "items": [
+          {
+            "id": "c1",
+            "title": "Seats shrink where agents do the work.",
+            "verdict": "narrower",
+            "evidence": "Seat counts fell at renewal mainly in support and service desks.",
+            "source": "Hunt A · renewal commentary in earnings calls"
+          },
+          {
+            "id": "c2",
+            "title": "Vendors are moving agents to usage pricing.",
+            "verdict": "held",
+            "evidence": "Agent features are priced per task or per resolution, not per seat.",
+            "source": "Hunt B · published price pages"
+          },
+          {
+            "id": "c3",
+            "title": "Agent revenue is still small next to seats.",
+            "verdict": "held",
+            "evidence": "Where vendors report agent revenue apart, it is a small share.",
+            "source": "Hunt C · annual filings"
+          },
+          {
+            "id": "c4",
+            "title": "Buyers fund agents out of seat budgets.",
+            "verdict": "narrower",
+            "evidence": "Seen in service-desk budgets; elsewhere agents come from new money.",
+            "source": "Hunt C · buyer surveys"
+          },
+          {
+            "id": "c5",
+            "title": "Net retention falls where seats fall.",
+            "verdict": "narrower",
+            "evidence": "Retention dipped for vendors heavy in support seats, not the rest.",
+            "source": "Hunt A · investor presentations"
+          },
+          {
+            "id": "c6",
+            "title": "Seat pricing survives as a floor.",
+            "verdict": "narrower",
+            "evidence": "New contracts keep a seat minimum and add usage on top.",
+            "source": "Hunt B · contracts filed as exhibits"
+          }
+        ],
+        "notes": [
+          {
+            "at": 1812000,
+            "from": 1790000,
+            "on": "c4",
+            "text": "Narrow it to service-desk seats; that's where the exposure is."
+          },
+          {
+            "at": 1902000,
+            "from": 1882000,
+            "on": "c6",
+            "text": "Say new contracts. Older ones are still pure seats."
+          }
+        ],
+        "applied": {
+          "at": 1990000,
+          "changes": [
+            {
+              "on": "c4",
+              "title": "Buyers fund agents out of service-desk seat budgets."
+            },
+            {
+              "on": "c6",
+              "title": "In new contracts, seat pricing survives as a floor."
+            }
+          ]
+        },
+        "action": "Approve",
+        "itemWord": "Claim"
+      }
+    },
+    {
+      "at": 2016603,
+      "device": "phone",
+      "kind": "tap",
+      "text": "Elias approves the verdict",
+      "source": "real",
+      "ref": "transcript:1006"
+    },
+    {
+      "at": 2092000,
+      "device": "computer",
+      "kind": "chat",
+      "text": "Two interview drafts ready, each waiting for you to send",
+      "source": "staged"
+    },
+    {
+      "at": 61932000,
+      "device": "phone",
+      "kind": "notification",
+      "text": "Supertools: 2 interview drafts to review",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 61962000,
+      "device": "phone",
+      "kind": "review",
+      "text": "Interview drafts",
+      "source": "staged",
+      "showStaged": false,
+      "review": {
+        "kicker": "Drafts · in your voice, waiting to send",
+        "title": "Two interview asks",
+        "items": [
+          {
+            "id": "priya",
+            "title": "To Priya Raman, former pricing lead",
+            "text": "We are testing whether agents break seat pricing. Could we ask how your team priced agents?",
+            "source": "Interview lanes · who can prove us wrong"
+          },
+          {
+            "id": "tom",
+            "title": "To Tom Achebe, IT buyer",
+            "text": "Would you walk us through where your agent budget came from this year?",
+            "source": "Interview lanes · who can prove us wrong"
+          }
+        ],
+        "notes": [
+          {
+            "at": 62112000,
+            "from": 62090000,
+            "on": "priya",
+            "text": "Ask about service-desk seats first."
+          }
+        ],
+        "applied": {
+          "at": 62172000,
+          "changes": [
+            {
+              "on": "priya",
+              "text": "We are testing whether agents break seat pricing. Could we start with how your service-desk seats changed?"
+            }
+          ]
+        },
+        "action": "Send both",
+        "itemWord": "Draft"
+      }
+    },
+    {
+      "at": 62232000,
+      "device": "phone",
+      "kind": "tap",
+      "text": "Elias sends both drafts",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 147072000,
+      "device": "computer",
+      "kind": "tool",
+      "text": "The weekly radar runs",
+      "source": "staged"
+    },
+    {
+      "at": 147192000,
+      "device": "phone",
+      "kind": "notification",
+      "text": "Radar: one dated line added, no claim moved",
+      "source": "staged"
+    }
+  ],
+  "source": {
+    "kind": "persona"
+  },
+  "suit": {
+    "machine": "Elias's MacBook",
+    "project": "seat-pricing",
+    "session": "Do agents break seat pricing?",
+    "ask": "Investigate whether AI agents break seat-based pricing for the six vendors in our book",
+    "skill": "investigate a signal",
+    "os": "mac"
+  },
+  "narration": [
+    {
+      "at": 0,
+      "text": "Pluma turns Elias's question into a scope and six claims, so the firm tests one clear thing.",
+      "source": "real",
+      "ref": "transcript:397"
+    },
+    {
+      "at": 120000,
+      "text": "Nothing starts until Elias agrees these are the right six claims. The question waits as a notification on his phone.",
+      "source": "real",
+      "ref": "transcript:402"
+    },
+    {
+      "at": 290678,
+      "text": "A quick yes needs no app: Elias answers from the notification while he walks. Every later step tests claims he chose.",
+      "source": "real",
+      "ref": "transcript:403"
+    },
+    {
+      "at": 419192,
+      "text": "First, an exposure check against the firm's public filings, so the question is one this book truly faces.",
+      "source": "real",
+      "ref": "transcript:497"
+    },
+    {
+      "at": 632630,
+      "text": "The consensus map lands: what everyone already believes. A finding counts later only if it breaks from this.",
+      "source": "real",
+      "ref": "transcript:606"
+    },
+    {
+      "at": 756000,
+      "text": "While Elias walks, five pieces of work run at once: three hunts, each trying to break two claims.",
+      "source": "real",
+      "ref": "transcript:641"
+    },
+    {
+      "at": 882000,
+      "text": "Follow the money: where a seat dollar and an agent dollar really go, so the claims rest on cash.",
+      "source": "real",
+      "ref": "transcript:715"
+    },
+    {
+      "at": 1008000,
+      "text": "The hunts land one by one. A claim that survives has survived someone trying to break it.",
+      "source": "real",
+      "ref": "transcript:793"
+    },
+    {
+      "at": 1134000,
+      "text": "Then the frame break: other ways to cut the market, and an insider laugh test of every claim.",
+      "source": "real",
+      "ref": "transcript:850"
+    },
+    {
+      "at": 1260000,
+      "text": "At once, a second model, not the one that did the research, fetches every source again.",
+      "source": "real",
+      "ref": "transcript:852"
+    },
+    {
+      "at": 1456912,
+      "text": "The frame break lands. It names what the claims miss, so the verdict says where they stop being true.",
+      "source": "real",
+      "ref": "transcript:919"
+    },
+    {
+      "at": 1623402,
+      "text": "The check is back: 83 sources fetched again, none made up. The verdict rests on pages that say what was quoted.",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/06-independent-check.md"
+    },
+    {
+      "at": 1746000,
+      "text": "The claim ledger: all six hold, most of them narrower. A verdict like this is worth reading in full.",
+      "source": "real",
+      "ref": "run:investigation-seat-pricing/07-claim-ledger-v1.md"
+    },
+    {
+      "at": 1866000,
+      "text": "Elias opens it in Supertools, reads every claim with its evidence, and leaves two notes by voice.",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 1986000,
+      "text": "Pluma applies both notes and shows what changed. Only then does Elias approve.",
+      "source": "staged",
+      "ref": "transcript:1006",
+      "showStaged": false
+    },
+    {
+      "at": 2142000,
+      "text": "Pluma maps who could prove the firm wrong and drafts two interviews. Each waits for Elias to send.",
+      "source": "real",
+      "ref": "transcript:1034"
+    },
+    {
+      "at": 2268000,
+      "text": "It writes a weekly radar too: what to watch, and which news would move a claim.",
+      "source": "real",
+      "ref": "transcript:1054"
+    },
+    {
+      "at": 2400000,
+      "text": "Nothing is sent and nothing is switched on without Elias. The work stays on the firm's own computers.",
+      "source": "staged"
+    },
+    {
+      "at": 28152000,
+      "text": "Night. While Elias sleeps, the work he queued before bed runs: a first LP update draft, then Monday's radar prep.",
+      "source": "staged"
+    },
+    {
+      "at": 61932000,
+      "text": "Next morning, the two interview drafts wait as a review page, written in Elias's own voice.",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 62112000,
+      "text": "Elias changes one line by voice. Pluma applies it and marks what changed.",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 62232000,
+      "text": "Then he sends both. Pluma drafts; only a partner decides who hears from the firm.",
+      "source": "staged",
+      "showStaged": false
+    },
+    {
+      "at": 146580000,
+      "text": "Monday, just before eight. Elias walks in to work.",
+      "source": "staged"
+    },
+    {
+      "at": 147072000,
+      "text": "At eight, the weekly radar reads the claim ledger against the week's news.",
+      "source": "staged"
+    },
+    {
+      "at": 147192000,
+      "text": "One dated line lands on the phone on the way in: no claim moved. Elias knows where the firm stands.",
+      "source": "staged"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "seat-pricing",
+      "title": "Do agents break seat pricing?",
+      "kind": "research",
+      "at": 0,
+      "until": 2078864,
+      "source": "real",
+      "ref": "transcript:397"
+    },
+    {
+      "id": "inbox",
+      "title": "Inbox triage",
+      "kind": "inbox",
+      "at": 102000,
+      "until": 552000,
+      "source": "staged"
+    },
+    {
+      "id": "consensus",
+      "title": "Consensus map",
+      "kind": "research",
+      "at": 317183,
+      "until": 632630,
+      "source": "real",
+      "ref": "transcript:430",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "money",
+      "title": "Money flow",
+      "kind": "research",
+      "at": 325481,
+      "until": 847919,
+      "source": "real",
+      "ref": "transcript:432",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "edgar",
+      "title": "Check holdings on EDGAR",
+      "kind": "check",
+      "at": 330729,
+      "until": 419192,
+      "source": "real",
+      "ref": "transcript:434",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "hunt-seats",
+      "title": "Hunt: seats and retention",
+      "kind": "research",
+      "at": 651381,
+      "until": 975493,
+      "source": "real",
+      "ref": "transcript:637",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "hunt-pricing",
+      "title": "Hunt: pricing models",
+      "kind": "research",
+      "at": 662184,
+      "until": 883962,
+      "source": "real",
+      "ref": "transcript:639",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "hunt-revenue",
+      "title": "Hunt: revenue and budgets",
+      "kind": "research",
+      "at": 673656,
+      "until": 1080646,
+      "source": "real",
+      "ref": "transcript:641",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "frame",
+      "title": "Break the frame",
+      "kind": "check",
+      "at": 1095288,
+      "until": 1456912,
+      "source": "real",
+      "ref": "transcript:850",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "source-check",
+      "title": "Independent source check",
+      "kind": "check",
+      "at": 1104942,
+      "until": 1623402,
+      "source": "real",
+      "ref": "transcript:852",
+      "parent": "seat-pricing"
+    },
+    {
+      "id": "scope-dana",
+      "title": "Scope Dana's next question",
+      "kind": "scope",
+      "at": 1212000,
+      "until": 1932000,
+      "source": "staged"
+    },
+    {
+      "id": "founder-notes",
+      "title": "File notes: founder call",
+      "kind": "notes",
+      "at": 2172000,
+      "until": 2592000,
+      "source": "staged"
+    },
+    {
+      "id": "lp-update",
+      "title": "LP update, first draft",
+      "kind": "draft",
+      "at": 28152000,
+      "until": 33372000,
+      "source": "staged"
+    },
+    {
+      "id": "radar-prep",
+      "title": "Radar prep for Monday",
+      "kind": "radar",
+      "at": 30672000,
+      "until": 35172000,
+      "source": "staged"
+    },
+    {
+      "id": "morning-drafts",
+      "title": "Morning drafts",
+      "kind": "draft",
+      "at": 52572000,
+      "until": 54672000,
+      "source": "staged"
+    },
+    {
+      "id": "weekly-radar",
+      "title": "Weekly radar",
+      "kind": "radar",
+      "at": 147072000,
+      "until": 147162000,
+      "source": "staged"
+    }
+  ],
+  "private": false,
+  "persona": {
+    "firm": "Larkfield Capital",
+    "note": "Made up: four partners, a public book of software vendors."
+  },
+  "recastFrom": "A real seat-pricing investigation run on 2026-11-21, 15:08 to 15:43 New York time, recast onto a made-up firm"
+}

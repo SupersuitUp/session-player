@@ -4,6 +4,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { convert, parseSession } from '../src/convert.mjs';
 import { validate } from '../src/scenario.mjs';
 import { createServer } from '../src/serve.mjs';
+import { upgrade } from '../src/upgrade.mjs';
 import { tidy } from '../src/tidy.mjs';
 import { recast } from '../src/recast.mjs';
 import { bundle } from '../src/bundle.mjs';
@@ -18,7 +19,7 @@ Usage:
       Records where the session ran (device) when the transcript can tell: typed in a terminal
       on a Mac is a macbook; --device sets it when you know better.
   simulator validate <scenario.json> [--json]
-      Check a scenario against the format. Exits 1 if anything is wrong.
+      Check a scenario (supersuit-simulator/1 or /2) or an engine story against the format. Exits 1 if anything is wrong.
   simulator tidy <scenario.json> [--fixes <fixes.json>] [--out <file>]
       Clean the person's commands for display: screenshot paths become [screenshot], and
       fixes ({"t7": "corrected text"}) correct typos. Refuses a fix that rewrites what was
@@ -71,7 +72,9 @@ try {
     process.exit(problems.length ? 1 : 0);
   } else if (cmd === 'validate') {
     if (!file) throw Object.assign(new Error('validate needs a scenario file'), { code: 2 });
-    const problems = validate(JSON.parse(readFileSync(file, 'utf8')));
+    let rec = JSON.parse(readFileSync(file, 'utf8'));
+    if (rec?.version === 2 && !rec.format) { try { rec = upgrade(rec); } catch { /* validate names the problem */ } } // an engine story reads as /2; /1 and /2 keep their own rules
+    const problems = validate(rec);
     if (flags.json) console.log(JSON.stringify({ ok: problems.length === 0, problems }));
     else console.log(problems.length ? problems.map((p) => `- ${p}`).join('\n') : 'valid');
     process.exit(problems.length ? 1 : 0);
