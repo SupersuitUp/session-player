@@ -82,14 +82,14 @@ test('a supertools screen needs its data', () => {
 });
 
 // Ruling 56: a review holds the phone until it is answered, not for the screen's default.
-test('an upgraded review screen holds until its answer, or for the review\'s own hold', () => {
+test('an upgraded review screen holds 1 ms past its answer, or for the review\'s own hold', () => {
   const s = upgrade(LARK);
   const reviews = LARK.events.map((e, i) => [e, i]).filter(([e]) => e.kind === 'review');
   for (const [e, i] of reviews) {
     const answer = LARK.events.find((x) => x.kind === 'tap' && x.device === e.device && x.at > e.at);
-    assert.equal(s.events[i].hold, answer.at - e.at, `review at ${e.at}`);
+    assert.equal(s.events[i].hold, answer.at - e.at + 1, `review at ${e.at}: the answer falls inside the hold (Ruling 61)`);
   }
-  assert.equal(s.events[reviews[0][1]].hold, 2016603 - 1692909, 'Larkfield: the verdict is approved 323 s later');
+  assert.equal(s.events[reviews[0][1]].hold, 2016603 - 1692909 + 1, 'Larkfield: the verdict is approved 323 s later');
   const own = upgrade({ ...LARK, events: [{ ...reviews[0][0], hold: 5000 }] });
   assert.equal(own.events[0].hold, 5000);
   const unanswered = upgrade({ ...LARK, events: [reviews[0][0]] });

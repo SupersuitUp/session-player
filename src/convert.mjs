@@ -12,7 +12,7 @@ import { FORMAT } from './scenario.mjs';
 import { openableUrl, linkParts } from './links.mjs';
 import { deviceFromSession } from './device.mjs';
 import { shellSays, coworkEvents, coworkPeer, partJoiner } from './cowork.mjs';
-import { draftScreens, screenCaption } from './screens.mjs';
+import { draftScreens, screenNarration } from './screens.mjs';
 
 export { decodeSay } from './cowork.mjs';
 
@@ -145,7 +145,6 @@ const PLUMBING = new Set(['ToolSearch', 'EnterWorktree', 'ExitWorktree', 'TaskOu
 // SCREEN_MAX of the session's time (the player gives each screen its own viewer-time hold on top of this).
 const SCREEN_MIN = 1000;
 const SCREEN_MAX = 30_000;
-const SCREEN_BACK = 'Back to the chat.';
 
 // The drafted screens (screens.mjs) with how long each holds, every string cleaned like the rest of the draft, and the
 // narration that goes with them (Ruling 49): while a screen is up, the caption says what the viewer sees (the page,
@@ -164,13 +163,7 @@ function screensOf(lines, { start, device, turns, clean }) {
       ...(d.data ? { data: { title: c(d.data.title), text: c(d.data.text) } } : {}),
     };
   });
-  const narration = [];
-  screens.forEach((d, i) => {
-    narration.push({ at: d.at, text: screenCaption(d), source: 'real', ref: d.ref });
-    const end = d.at + d.hold;
-    if (!(screens[i + 1] && screens[i + 1].at <= end)) narration.push({ at: end, text: SCREEN_BACK, source: 'real', ref: d.ref });
-  });
-  return { screens, narration };
+  return { screens, narration: screenNarration(screens) };
 }
 
 export function convert(lines, opts = {}) {

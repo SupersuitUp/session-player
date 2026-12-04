@@ -273,7 +273,7 @@ test('a drafted screen comes with a caption for its span that says what is on sc
     .tool('Write', { file_path: '/Users/someone/w/dinner.html', content: '<h1>Dinner</h1>' }, { took: 1 })
     .say('The page is written.', 2)
     .tool('mcp__x__present_choice_experience', { choice_type: 'mark-up', title: 'Dinner page for Saturday', why: 'The guests wait on it' }, { took: 1, after: 3 })
-    .say('This step needs your Mac: scan the code that only the Mac can show.', 4)
+    .say('Scan the code on your Mac to link it.', 4)
     .human('done', { after: 40 });
   const sc = run(s);
   assert.deepEqual(sc.screens.map((d) => d.app), ['page', 'supertools', 'claude-code']);
@@ -284,7 +284,7 @@ test('a drafted screen comes with a caption for its span that says what is on sc
     const caption = captionAt(sc, mid);
     if (d.app === 'page') assert.equal(caption, 'The page it built: dinner.html.');
     if (d.app === 'supertools') assert.equal(caption, 'A review waits in Supertools: Dinner page for Saturday.');
-    if (d.app === 'claude-code') assert.equal(caption, 'At the computer: This step needs your Mac: scan the code that only the Mac can show.');
+    if (d.app === 'claude-code') assert.equal(caption, 'At the computer: Scan the code on your Mac to link it.');
   }
   const last = sc.screens.at(-1);
   assert.equal(captionAt(sc, last.at + last.hold), 'Back to the chat.');
@@ -297,4 +297,14 @@ test('a session with no drafted screen gets no screens and no narration', () => 
   const sc = run(session().human('go').tool('Read', { file_path: '/Users/someone/a.js' }).say('done'));
   assert.equal(sc.screens, undefined);
   assert.equal(sc.narration, undefined);
+});
+
+// Ruling 49 with a screen left out: the narration is rebuilt from the screens that are left, so no caption outlives
+// its screen.
+test('narration rebuilt from the kept screens says Back when a dropped screen would have followed', async () => {
+  const { screenNarration, SCREEN_BACK } = await import('../src/screens.mjs');
+  const page = { at: 1000, hold: 5000, app: 'page', file: 'dinner.html', ref: 'p' };
+  const review = { at: 3000, hold: 4000, app: 'supertools', view: 'review', data: { title: 'T', text: 'T' }, ref: 'r' };
+  assert.deepEqual(screenNarration([page, review]).map((n) => [n.at, n.text]), [[1000, 'The page it built: dinner.html.'], [3000, 'A review waits in Supertools: T.'], [7000, SCREEN_BACK]]);
+  assert.deepEqual(screenNarration([page]).map((n) => [n.at, n.text]), [[1000, 'The page it built: dinner.html.'], [6000, SCREEN_BACK]]);
 });

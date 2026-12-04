@@ -8,12 +8,14 @@ const startOf = (r) => (typeof r.source?.startedAt === 'string' && r.source.star
 export const isPhone = (kind) => kind === 'iphone' || kind === 'android';
 
 // A review holds its device until the person answers it (the next tap on that device), or for its own hold when it has
-// one (Ruling 56). Without either the player's default applies; the answer can come minutes later.
+// one (Ruling 56). The hold runs 1 ms past the answer (Ruling 61): the engine pairs a screen with a tap only while the
+// screen is still up, so a hold that ends exactly at the answer would lose it. Without either the player's default
+// applies; the answer can come minutes later.
 function reviewHold(events, e) {
   const own = e.hold ?? e.review?.hold;
   if (Number.isFinite(own)) return { hold: own };
   const answer = events.filter((x) => x.kind === 'tap' && x.device === e.device && x.at > e.at).sort((a, b) => a.at - b.at)[0];
-  return answer ? { hold: answer.at - e.at } : {};
+  return answer ? { hold: answer.at - e.at + 1 } : {};
 }
 
 export function upgrade(r) {

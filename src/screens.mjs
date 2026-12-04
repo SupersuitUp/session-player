@@ -16,25 +16,37 @@ const isHuman = (o) => o?.type === 'user' && !o.isSidechain && !o.isMeta && o.to
 
 /** A file the person would call a page. */
 export const PAGE_FILE = /\.(?:html?|mdx?)$/i;
-/** A file inside a supertool's own folder: `apps/<id>/` (a folder named apps, or one whose name ends in -apps). */
-export const SUPERTOOL_DIR = /(?:^|[/-])apps\/([^/\s]+)\//;
+/** A file inside a supertool's own folder: `apps/<id>/` (a folder named apps, or one whose name ends in -apps), on any
+ * computer: Windows writes `apps\\<id>\\`. */
+export const SUPERTOOL_DIR = /(?:^|[\\/-])apps[\\/]([^\\/\s]+)[\\/]/;
 /**
- * What the agent says when a step needs the computer, not the phone: "on your Mac" (and "needs your Mac"), "scan the
- * code", "QR code", "sign in on the Mac" (and "only the Mac can"), "permission".
+ * A step the person must do at the computer (Ruling 60): only an instruction addressed to them. Either "when you're at
+ * your Mac", or a sentence that starts with an imperative verb and names a Mac or System Settings target. A status line
+ * ("the fix is on your Mac", "your Mac is busy") is not a step.
  */
-export const MAC_STEP = /\byour Mac\b|\bthe Mac can\b|scan the code|QR code|sign in on the Mac|\bpermission/i;
+const MAC_TARGET = /\b(?:on|from|at|to|in) (?:your|the) Mac\b|\bSystem (?:Settings|Preferences)\b|\bQR code\b/i;
+const MAC_WHEN = /\bwhen you(?:'re| are)(?: back)? at (?:your|the) Mac\b/i;
+const IMPERATIVE = /^(?:(?:please|now|next|then|first|so),?\s+)*(?:open|go|scan|click|tap|allow|approve|grant|enable|turn|sign|log|run|type|press|plug|connect|choose|select|drag|quit|restart|check|accept|unlock|paste|install|start)\b/i;
+const sentencesOf = (t) => String(t).split(/(?<=[.!?])\s+|\n+/).map((x) => x.trim().replace(/^[-*>\d.)\s]+/, '')).filter(Boolean);
+/** The sentence that asks the person to do something at the computer, or null. */
+export function macStep(text) {
+  return sentencesOf(text).find((s) => MAC_WHEN.test(s) || (IMPERATIVE.test(s) && MAC_TARGET.test(s))) ?? null;
+}
 /** A Supertools choice and the view it opens on. */
 export const VIEW_OF = { 'mark-up': 'review', 'pick-one': 'question', 'accept-or-reject': 'question' };
 /** The last commit a session made, from git's own line: `[main 1a2b3c4] message`. */
 const COMMIT_LINE = /^\[[^\]\n]*?\s([0-9a-f]{7,40})\]\s/gm;
 
-const firstSentence = (t) => (String(t).trim().match(/^[\s\S]*?[.!?](?=\s|$)/)?.[0] ?? String(t).trim().split('\n')[0]).trim();
 const filesOf = (name, input) => {
   if (name === 'Write' || name === 'Edit' || name === 'MultiEdit') return typeof input?.file_path === 'string' ? [input.file_path] : [];
   return [];
 };
 const mdIn = (s) => String(s ?? '').match(/(?:~|\/|\.{0,2}\/)?[^\s'"`]+\.md\b/)?.[0] ?? null;
-const relTo = (cwd, p) => (cwd && p.startsWith(`${cwd.replace(/\/+$/, '')}/`) ? p.slice(cwd.replace(/\/+$/, '').length + 1) : p);
+const slash = (p) => String(p ?? '').replace(/\\/g, '/');
+const relTo = (cwd, p) => {
+  const [c, f] = [slash(cwd).replace(/\/+$/, ''), slash(p)];
+  return c && f.startsWith(`${c}/`) ? f.slice(c.length + 1) : f;
+};
 
 /**
  * draftScreens(lines, { start, device }): Draft[] in time order.
@@ -80,13 +92,17 @@ export function draftScreens(lines, { start, device } = {}) {
   };
   const pageRef = (cwd, file, id) => (sha ? `${sha}:${relTo(cwd, file)}` : `tool:${id}`);
 
+  let macThisTurn = false;
   for (const o of live) {
+    if (isHuman(o)) macThisTurn = false;
     // The speaker is the message's role (a line's `type` says the same, and older or trimmed lines may lack it).
     if ((o.message?.role ?? o.type) !== 'assistant' || !o.timestamp) continue;
     const at = Math.max(0, Date.parse(o.timestamp) - zero);
     for (const b of blocks(o.message)) {
       if (b.type === 'text') {
-        if (onPhone && MAC_STEP.test(b.text ?? '')) drafts.push({ at, device: 'computer', app: 'claude-code', ref: `reply:${o.uuid ?? at}`, why: firstSentence(b.text) });
+        // At most one Mac step for each turn, and it starts left out: the member keeps it only when it was real.
+        const why = onPhone && !macThisTurn ? macStep(b.text ?? '') : null;
+        if (why) { macThisTurn = true; drafts.push({ at, device: 'computer', app: 'claude-code', ref: `reply:${o.uuid ?? at}`, why, keep: false }); }
         continue;
       }
       if (b.type !== 'tool_use') continue;
@@ -94,7 +110,7 @@ export function draftScreens(lines, { start, device } = {}) {
       const input = b.input ?? {};
       for (const file of filesOf(name, input)) {
         const app = SUPERTOOL_DIR.exec(file);
-        if (app && !/\/node_modules\//.test(file)) put(`supertool:${app[1]}`, { at, device: personDevice, app: 'supertool', ref: pageRef(o.cwd, file, b.id), file });
+        if (app && !/[\\/]node_modules[\\/]/.test(file)) put(`supertool:${app[1]}`, { at, device: personDevice, app: 'supertool', ref: pageRef(o.cwd, file, b.id), file });
         else if (PAGE_FILE.test(file)) put(`page:${file}`, { at, device: personDevice, app: 'page', ref: pageRef(o.cwd, file, b.id), file });
       }
       const skill = name === 'Skill' ? String(input.skill ?? '') : '';
@@ -116,9 +132,26 @@ export function draftScreens(lines, { start, device } = {}) {
   return drafts.filter((d) => !(named && d.app === 'supertool' && !d.file)).sort((a, b) => a.at - b.at);
 }
 
+/**
+ * The narration for a list of screens, each with `at`, `hold` and `ref` (Ruling 49): its caption when it comes up, and
+ * "Back to the chat." when it goes, unless the next screen is already up by then. Whoever drops a screen rebuilds this
+ * from the screens that are left, so no caption outlives its screen.
+ */
+export const SCREEN_BACK = 'Back to the chat.';
+export function screenNarration(screens) {
+  const sorted = [...screens].sort((a, b) => a.at - b.at);
+  const out = [];
+  sorted.forEach((d, i) => {
+    out.push({ at: d.at, text: screenCaption(d), source: 'real', ref: d.ref });
+    const end = d.at + (d.hold ?? 0);
+    if (!(sorted[i + 1] && sorted[i + 1].at <= end)) out.push({ at: end, text: SCREEN_BACK, source: 'real', ref: d.ref });
+  });
+  return out;
+}
+
 /** What the viewer sees while a drafted screen is up, in one plain sentence: the caption for that span (Ruling 49). */
 export function screenCaption(d) {
-  const name = (p) => String(p ?? '').split('/').filter(Boolean).pop() ?? '';
+  const name = (p) => slash(p).split('/').filter(Boolean).pop() ?? '';
   if (d.app === 'page') return `The page it built: ${name(d.file) || String(d.address ?? '').replace(/^https?:\/\//, '') || 'a page'}.`;
   if (d.app === 'supertool') return `The supertool it built: ${SUPERTOOL_DIR.exec(d.file ?? '')?.[1] ?? 'a new supertool'}.`;
   if (d.app === 'supertools') {

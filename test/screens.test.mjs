@@ -14,12 +14,13 @@ test('pages, reviews and a real Mac step are drafted; an osascript send is not a
     tool(10, 'Write', { file_path: '/w/documents/dinner.html', content: '<h1>Dinner</h1>' }),
     tool(20, 'mcp__plugin_supersuit_supersuit-tools__present_choice_experience', { choice_type: 'mark-up', title: 'Dinner page for Saturday', why: 'The guests wait on it' }),
     tool(30, 'Bash', { command: "osascript -e 'tell application \"Messages\" to send \"hi\"'" }),
-    say(40, 'This step needs your Mac: WhatsApp shows a code that only the Mac can scan. Open WhatsApp on your phone.'),
+    say(40, 'WhatsApp shows its code only on the Mac. Scan the code on your Mac with your phone. Then come back here.'),
   ]);
   assert.deepEqual(d.map((x) => [x.app, x.at]), [['page', 10000], ['supertools', 20000], ['claude-code', 40000]]);
   assert.equal(d[1].view, 'review');
   assert.deepEqual(d[1].data, { title: 'Dinner page for Saturday', text: 'The guests wait on it' });
-  assert.match(d[2].why, /^This step needs your Mac/);
+  assert.equal(d[2].why, 'Scan the code on your Mac with your phone.', 'the why is the sentence that asks, not the first one');
+  assert.equal(d[2].keep, false, 'a Mac step starts left out: the member keeps it only when it was real');
 });
 
 // Made-up fixtures below, in the same shape: lines as Claude Code writes them, with type and ids.
@@ -58,4 +59,30 @@ test('a Mac step is drafted only while the person is on the phone, and never fro
   assert.deepEqual(draftScreens(atDesk), []);
   const fromPhone = [typed(0, 'set up WhatsApp'), use(1, 'o1', 'Bash', { command: 'osascript -e "tell application \\"System Events\\""' }), reply(3, 'Scan the QR code with your phone.')];
   assert.deepEqual(draftScreens(fromPhone).map((x) => [x.app, x.device, x.at]), [['claude-code', 'computer', 3000]]);
+});
+
+// Ruling 60: a Mac step is an instruction to the person, never a status line; at most one for each turn.
+test('a status line about the Mac is not a step; an instruction to the person is, once a turn', () => {
+  const status = [typed(0, 'is it fixed?'), reply(2, 'Yes. The fix is on your Mac, and your Mac is busy with the build.')];
+  assert.deepEqual(draftScreens(status), []);
+  const ask = [
+    typed(0, 'link the app'),
+    reply(2, 'Nearly there. Open System Settings on your Mac and allow it.'),
+    reply(4, 'Then open System Settings on your Mac again and turn it on.'),
+    typed(6, 'done, what next?'),
+    reply(8, "When you're at your Mac, sign in to the app."),
+  ];
+  const d = draftScreens(ask);
+  assert.deepEqual(d.map((x) => [x.app, x.at, x.why]), [
+    ['claude-code', 2000, 'Open System Settings on your Mac and allow it.'],
+    ['claude-code', 8000, "When you're at your Mac, sign in to the app."],
+  ]);
+});
+
+test('a supertool written from a Windows computer is drafted like one from a Mac', () => {
+  const d = draftScreens([
+    { ...typed(0, 'a tracker for my runs'), entrypoint: 'remote' },
+    { ...use(4, 's2', 'Write', { file_path: 'C:\\Users\\someone\\w\\apps\\runs\\screen.mjs', content: 'x' }, 'C:\\Users\\someone\\w'), entrypoint: 'remote' },
+  ]);
+  assert.deepEqual(d.map((x) => x.app), ['supertool']);
 });
