@@ -12,6 +12,7 @@ import { FORMAT } from './scenario.mjs';
 import { openableUrl, linkParts } from './links.mjs';
 import { deviceFromSession } from './device.mjs';
 import { shellSays, coworkEvents, coworkPeer, partJoiner } from './cowork.mjs';
+import { draftScreens, screenNarration } from './screens.mjs';
 
 export { decodeSay } from './cowork.mjs';
 
@@ -139,6 +140,31 @@ const DELIVERABLE = /\.(md|pdf|docx?|pptx?|key|xlsx?|csv|html?|png|jpe?g|gif|web
 // Tools that are harness plumbing rather than work a viewer would recognize. They are not
 // shown; their time is carried into the next real step so the clock still adds up.
 const PLUMBING = new Set(['ToolSearch', 'EnterWorktree', 'ExitWorktree', 'TaskOutput', 'TaskStop', 'TodoWrite', 'ListAgents', 'ScheduleWakeup']);
+
+// How long a drafted screen stays up: until the next screen or the person's next turn, at least SCREEN_MIN and at most
+// SCREEN_MAX of the session's time (the player gives each screen its own viewer-time hold on top of this).
+const SCREEN_MIN = 1000;
+const SCREEN_MAX = 30_000;
+
+// The drafted screens (screens.mjs) with how long each holds, every string cleaned like the rest of the draft, and the
+// narration that goes with them (Ruling 49): while a screen is up, the caption says what the viewer sees (the page,
+// the review, the step at the computer), never the step before it; when it goes, the caption says so. A session with
+// no drafted screen gets no narration from the converter.
+function screensOf(lines, { start, device, turns, clean }) {
+  const drafts = draftScreens(lines, { start, device });
+  const screens = drafts.map((d, i) => {
+    const next = Math.min(drafts[i + 1]?.at ?? Infinity, turns.find((t) => t.at > d.at)?.at ?? Infinity);
+    const hold = Math.max(SCREEN_MIN, Math.min(next - d.at, SCREEN_MAX));
+    const turn = [...turns].reverse().find((t) => t.at <= d.at)?.id ?? turns[0].id;
+    const c = (v) => clean(v, turn, 'screen');
+    return {
+      ...d, hold, ref: c(d.ref),
+      ...(d.file ? { file: c(d.file) } : {}), ...(d.address ? { address: c(d.address) } : {}), ...(d.why ? { why: c(d.why) } : {}),
+      ...(d.data ? { data: { title: c(d.data.title), text: c(d.data.text) } } : {}),
+    };
+  });
+  return { screens, narration: screenNarration(screens) };
+}
 
 export function convert(lines, opts = {}) {
   const home = opts.home ?? process.env.HOME ?? '';
@@ -336,6 +362,7 @@ export function convert(lines, opts = {}) {
   const first = lines.find((o) => o.timestamp && !o.isSidechain);
   // Where it ran, when the transcript can tell (or the caller knows); left out otherwise.
   const device = opts.device ?? deviceFromSession(lines);
+  const { screens, narration } = screensOf(lines, { start, device, turns, clean });
   return {
     format: FORMAT,
     id: opts.id ?? `session-${(sessionId ?? 'unknown').slice(0, 8)}`,
@@ -346,6 +373,9 @@ export function convert(lines, opts = {}) {
     chapters,
     turns,
     artifacts,
+    // Drafts for whoever makes the record: each is kept or dropped there, and a page or a supertool gets its picture
+    // there. Never HTML, never a picture here.
+    ...(screens.length ? { screens, narration } : {}),
     cuts,
   };
 }

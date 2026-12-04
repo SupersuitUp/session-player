@@ -80,6 +80,15 @@ export function recast(source, { id, title, persona, keep, replace = [], forbid 
     img.id = newIds.get(img.src);
   }
   for (const word of forbid) {
+    // A function is the caller's own name rule (Ruling 59: the swap, the scan and this check read one rule). It
+    // returns what it found in a text, or nothing.
+    if (typeof word === 'function') {
+      for (const [obj, key] of TEXT_FIELDS(sc)) {
+        const hit = typeof obj[key] === 'string' ? word(obj[key]) : null;
+        if (hit) throw new Error(`forbidden "${typeof hit === 'string' ? hit : word.name || 'name'}" survives in ${where(sc, obj)}: "${obj[key].slice(0, 120)}"`);
+      }
+      continue;
+    }
     // Anchored at a word start: "Eden" must not fire on "credentials", while "Christ" still
     // catches "Christofuturist". A short name that starts common words ("Tim" in "time",
     // "Desi" in "design") is written as a regex, "re:\\bTim\\b", like a replace's "from";

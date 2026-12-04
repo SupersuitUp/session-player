@@ -111,3 +111,10 @@ test('the close card source note is recast and checked like every other field', 
   leaky.close = { edge: { total: 0, layers: { fueled: 0, encoded: 0, built: 0, retired: 0 }, source: 'commits in garys-freedom' } };
   assert.throws(() => recast(leaky, { ...spec, forbid: [...spec.forbid, 'garys-freedom'] }), /forbidden "[^"]+" survives in the close card: "commits in garys-freedom"/);
 });
+
+// Ruling 59: the caller's own name rule, as a function, is the forbid check, so the swap and this check agree.
+test('a forbid function is the caller\'s name rule: it refuses what it finds and passes what it allows', () => {
+  const rule = (text) => /\bGary\b/.exec(text)?.[0] ?? null; // capitalised only, as the swap would have it
+  assert.throws(() => recast(sc(), { ...spec, replace: spec.replace.filter(([a]) => a !== 'Gary'), forbid: [rule] }), /forbidden "Gary" survives in t1/);
+  assert.doesNotThrow(() => recast(sc(), { ...spec, forbid: [rule] }));
+});
