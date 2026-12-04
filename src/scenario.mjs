@@ -4,7 +4,7 @@
 
 export const FORMAT = 'supersuit-simulator/1';
 export const FORMAT2 = 'supersuit-simulator/2';
-export const SCREEN_APPS = ['page', 'supertool', 'supertools', 'claude-code'];
+export const SCREEN_APPS = ['page', 'supertool', 'supertools', 'claude-code', 'app'];
 export const SUPERTOOLS_VIEWS = ['review', 'question', 'waiting', 'home'];
 export const EVENT_KINDS = ['notification', 'card', 'tap', 'chat', 'tool', 'review', 'screen'];
 export const DEVICE_KINDS = ['iphone', 'android', 'macbook', 'windows'];
@@ -149,6 +149,8 @@ function validateV2(s) {
       if (!SCREEN_APPS.includes(e.app)) p.push(`${w}: app must be one of ${SCREEN_APPS.join(', ')}`);
       else if (e.app === 'page' || e.app === 'supertool') {
         if (!isObj(e.image) || !isStr(e.image.id) || !isStr(e.image.src)) p.push(`${w}: ${e.app} needs an image`);
+      } else if (e.app === 'app') {
+        if (!isStr(e.name)) p.push(`${w}: app needs a name`);
       } else if (e.app === 'supertools') {
         if (!SUPERTOOLS_VIEWS.includes(e.view)) p.push(`${w}: view must be one of ${SUPERTOOLS_VIEWS.join(', ')}`);
         if (!(isObj(e.data) && isStr(e.data.title) && isStr(e.data.text))) p.push(`${w}: data needs a title and text`);
