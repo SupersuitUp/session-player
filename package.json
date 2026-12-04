@@ -1,7 +1,7 @@
 {
   "name": "@supersuit/session-player",
   "private": true,
-  "version": "0.12.0",
+  "version": "0.13.0",
   "description": "Plays recorded agent sessions (case studies) on a simulated phone or MacBook: a scenario format, a converter from Claude Code transcripts, and a React player anyone can step into.",
   "type": "module",
   "bin": {

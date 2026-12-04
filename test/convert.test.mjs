@@ -263,3 +263,38 @@ test('usage-limit and API error notices are the harness talking, so they are not
   assert.deepEqual(sc.turns[0].replies.map((r) => r.text), ['Done, all four fixed.']);
   assert.ok(sc.cuts.some((c) => c.reason === 'harness notice dropped'));
 });
+
+// Ruling 49: narration that follows the screen is the converter's job. While a drafted screen is up, the caption says
+// what the viewer sees (the page, the review, the step at the computer), never the step before it.
+const captionAt = (sc, ms) => (sc.narration ?? []).filter((n) => n.at <= ms).at(-1)?.text ?? null;
+test('a drafted screen comes with a caption for its span that says what is on screen, then says it is gone', () => {
+  const s = session()
+    .human('make the dinner page and send it to me for review')
+    .tool('Write', { file_path: '/Users/someone/w/dinner.html', content: '<h1>Dinner</h1>' }, { took: 1 })
+    .say('The page is written.', 2)
+    .tool('mcp__x__present_choice_experience', { choice_type: 'mark-up', title: 'Dinner page for Saturday', why: 'The guests wait on it' }, { took: 1, after: 3 })
+    .say('This step needs your Mac: scan the code that only the Mac can show.', 4)
+    .human('done', { after: 40 });
+  const sc = run(s);
+  assert.deepEqual(sc.screens.map((d) => d.app), ['page', 'supertools', 'claude-code']);
+  assert.equal(sc.screens[0].file, '~/w/dinner.html', 'the home path is cleaned like every other string');
+  for (const d of sc.screens) {
+    assert.ok(d.hold >= 1000 && d.hold <= 30_000, `hold ${d.hold}`);
+    const mid = d.at + Math.floor(d.hold / 2);
+    const caption = captionAt(sc, mid);
+    if (d.app === 'page') assert.equal(caption, 'The page it built: dinner.html.');
+    if (d.app === 'supertools') assert.equal(caption, 'A review waits in Supertools: Dinner page for Saturday.');
+    if (d.app === 'claude-code') assert.equal(caption, 'At the computer: This step needs your Mac: scan the code that only the Mac can show.');
+  }
+  const last = sc.screens.at(-1);
+  assert.equal(captionAt(sc, last.at + last.hold), 'Back to the chat.');
+  assert.ok(sc.narration.every((n) => n.source === 'real' && n.ref), 'every caption names the moment it came from');
+  assert.ok(!sc.narration.some((n) => /—/.test(n.text)), 'no em dashes');
+  assert.deepEqual(validate(sc), []);
+});
+
+test('a session with no drafted screen gets no screens and no narration', () => {
+  const sc = run(session().human('go').tool('Read', { file_path: '/Users/someone/a.js' }).say('done'));
+  assert.equal(sc.screens, undefined);
+  assert.equal(sc.narration, undefined);
+});
