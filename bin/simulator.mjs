@@ -3,7 +3,6 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { convert, parseSession } from '../src/convert.mjs';
 import { validate } from '../src/scenario.mjs';
-import { createServer } from '../src/serve.mjs';
 import { upgrade } from '../src/upgrade.mjs';
 import { tidy } from '../src/tidy.mjs';
 import { recast } from '../src/recast.mjs';
@@ -32,9 +31,6 @@ Usage:
   simulator bundle <scenario.json> [--out <file>]
       Copy every image into assets/<scenario id>/ beside the scenario, shrunk for the phone,
       and point the scenario at the copies. Refuses if an image source is missing.
-  simulator serve <scenario.json>... [--port 4460] [--host 127.0.0.1]
-      Watch scenarios in the player in a browser. Add ?autoplay=off, ?artifacts=off,
-      ?timeline=off, ?device=iphone|macbook or ?start=auto to the URL to see the limited views an embed uses.
 
 A draft is not a publishable scenario: people in it are not anonymized yet.
 Exit codes: 0 ok, 1 invalid or refused, 2 usage error.`;
@@ -100,18 +96,6 @@ try {
     const out = bundle(JSON.parse(readFileSync(file, 'utf8')), { dir: dirname(resolve(file)) });
     writeFileSync(flags.out ?? file, JSON.stringify(out, null, 2) + '\n');
     console.error(`bundled images into ${dirname(resolve(file))}/assets/${out.id}`);
-  } else if (cmd === 'serve') {
-    const files = pos.slice(1);
-    if (!files.length) throw Object.assign(new Error('serve needs at least one scenario file'), { code: 2 });
-    const scenarios = files.map((f) => {
-      const sc = JSON.parse(readFileSync(f, 'utf8'));
-      const problems = validate(sc);
-      if (problems.length) throw new Error(`${f} is not a valid scenario: ${problems[0]}`);
-      return sc;
-    });
-    const port = Number(flags.port ?? 4460);
-    const host = flags.host ?? '127.0.0.1';
-    createServer({ scenarios, assetsRoot: dirname(resolve(files[0])) }).listen(port, host, () => console.log(`simulator serving ${scenarios.length} scenario(s) at http://${host}:${port}/`));
   } else {
     throw Object.assign(new Error(`unknown command: ${cmd}`), { code: 2 });
   }

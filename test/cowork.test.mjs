@@ -4,12 +4,9 @@
 // one thing it exists to show. Every name here is made up.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { createElement as h } from 'react';
-import { renderToString } from 'react-dom/server';
 import { convert, parseSession, decodeSay } from '../src/convert.mjs';
 import { recast } from '../src/recast.mjs';
 import { validate } from '../src/scenario.mjs';
-import { Reply } from '../src/player.mjs';
 import { session } from './fixtures.mjs';
 
 const run = (s, opts) => convert(parseSession(s.jsonl()), { home: '/Users/someone', ...opts });
@@ -111,25 +108,3 @@ test("the other Pluma's name is recast too, so the bubble carries the persona na
   assert.deepEqual(peerMsgs(out).map((m) => m.peer.name), ["Wade's Pluma", "Wade's Pluma"]);
 });
 
-test('the player draws a message from the other Pluma, and one to it, as their own speakers', () => {
-  const inHtml = renderToString(h(Reply, { text: 'Hello back.', peer: { name: "Wade's Pluma", dir: 'in' }, person: 'Gary' }));
-  assert.match(inHtml, /ss-peer-in/);
-  assert.match(inHtml, /Wade&#x27;s Pluma/);
-  const outHtml = renderToString(h(Reply, { text: 'Hi.', peer: { name: "Wade's Pluma", dir: 'out' }, person: 'Gary' }));
-  assert.match(outHtml, /ss-peer-out/);
-  assert.match(outHtml, /Gary&#x27;s Pluma/);
-  assert.match(outHtml, /to Wade&#x27;s Pluma/);
-  // An ordinary reply is unchanged.
-  assert.doesNotMatch(renderToString(h(Reply, { text: 'Done.' })), /ss-peer/);
-});
-
-test('peer bubbles are coloured only from the palette tokens, so no colour outside the CW palette enters', async () => {
-  const sheets = await import('../src/player-css.mjs');
-  const css = Object.values(sheets).filter((v) => typeof v === 'string').join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
-  const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, sel]) => /ss-peer/.test(sel));
-  assert.ok(rules.length >= 10, `expected the peer rules in every skin, found ${rules.length}`);
-  for (const [, sel, body] of rules) {
-    const hex = (body.match(/#[0-9a-f]{3,8}\b/gi) ?? []).filter((c) => c.toLowerCase() !== '#fff');
-    assert.deepEqual(hex, [], `${sel.trim()} uses ${hex.join(', ')}; use a --ss- token`);
-  }
-});
