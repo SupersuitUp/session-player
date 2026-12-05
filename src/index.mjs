@@ -5,5 +5,6 @@ export { tidy } from './tidy.mjs';
 export { recast } from './recast.mjs';
 export { bundle } from './bundle.mjs';
 export { allImages } from './scenario.mjs';
-export { resolveDevice, classifyViewer, normalizeMode, deviceFromSession, MODES, DEVICES } from './device.mjs';
+export { deviceFromSession, DEVICES } from './device.mjs';
+export { summarize, duration } from './measure.mjs';
 export { upgrade, isPhone } from './upgrade.mjs';
